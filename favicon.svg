@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Radar Nusantara">
+  <rect width="64" height="64" rx="14" fill="#050a08"/>
+  <circle cx="32" cy="32" r="22" fill="#081410" stroke="#2b4a3b" stroke-width="2"/>
+  <circle cx="32" cy="32" r="14" fill="none" stroke="#1b3127" stroke-width="1.5"/>
+  <circle cx="32" cy="32" r="7" fill="none" stroke="#1b3127" stroke-width="1.5"/>
+  <path d="M32 32 L32 10 A22 22 0 0 1 48.8 41.1 Z" fill="#6bffb8" opacity="0.28"/>
+  <path d="M32 32 L32 10" stroke="#6bffb8" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="32" cy="32" r="2.5" fill="#6bffb8"/>
+  <circle cx="43" cy="24" r="2" fill="#ffc857"/>
+  <circle cx="22" cy="39" r="2" fill="#3ef0b6"/>
+</svg>

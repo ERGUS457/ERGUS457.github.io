@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radar Nusantara · Kapal &amp; Pesawat</title>
+  <meta name="description" content="Konsol radar edukasi untuk memantau lalu lintas kapal dan pesawat di sekitar Tanjung Priok, Jakarta. Data pesawat dari snapshot ADS-B.">
+  <meta name="theme-color" content="#050a08">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#contacts">Lewati ke daftar kontak</a>
+
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><span class="brand-sweep"></span></span>
+        <div class="brand-copy">
+          <p class="brand-name">RADAR NUSANTARA</p>
+          <p class="brand-sub">Lalu lintas laut &amp; udara · Tanjung Priok</p>
+        </div>
+      </div>
+
+      <div class="topbar-meta">
+        <span class="clock" id="clock">--:--:-- UTC</span>
+        <span class="status" id="linkStatus" data-state="sim" title="Status sumber data">Simulasi</span>
+        <button class="btn btn-ghost" id="liveBtn" type="button" aria-pressed="true">ADS-B</button>
+        <button class="btn btn-ghost" id="pauseBtn" type="button" aria-pressed="false">Jeda</button>
+      </div>
+    </header>
+
+    <main class="console">
+      <section class="scope" aria-label="Layar radar">
+        <div class="scope-head">
+          <div class="seg" role="group" aria-label="Filter kontak">
+            <button class="seg-btn is-on" type="button" data-filter="all" aria-pressed="true">Semua</button>
+            <button class="seg-btn" type="button" data-filter="ship" aria-pressed="false">Kapal</button>
+            <button class="seg-btn" type="button" data-filter="air" aria-pressed="false">Pesawat</button>
+          </div>
+
+          <div class="range">
+            <label for="range">Jangkauan</label>
+            <input id="range" type="range" min="20" max="80" step="20" value="40" list="rangeTicks">
+            <datalist id="rangeTicks">
+              <option value="20"></option>
+              <option value="40"></option>
+              <option value="80"></option>
+            </datalist>
+            <output id="rangeOut" for="range">40 NM</output>
+          </div>
+        </div>
+
+        <div class="scope-stage" id="stage">
+          <canvas id="radar" aria-label="Radar melingkar dengan kapal dan pesawat di sekitar Tanjung Priok. Gunakan daftar kontak di samping untuk detail.">
+            Radar membutuhkan JavaScript. Daftar kontak tersedia di bawah.
+          </canvas>
+
+          <div class="scope-readout scope-readout--tl" aria-hidden="true">
+            <span>range <b id="roRange">40</b> NM</span>
+            <span>sweep <b>10</b> RPM</span>
+          </div>
+          <div class="scope-readout scope-readout--tr" aria-hidden="true">
+            <span>tracks <b id="roTracks">0</b></span>
+            <span>guard <b>5</b> NM</span>
+          </div>
+          <div class="scope-legend scope-readout--bl" aria-hidden="true">
+            <span><i class="key key--ship"></i> Kapal</span>
+            <span><i class="key key--air"></i> Pesawat</span>
+          </div>
+          <p class="scope-note scope-readout--br" id="dataAge">Sumber: simulasi</p>
+        </div>
+      </section>
+
+      <aside class="side" id="contacts" aria-label="Daftar dan detail kontak">
+        <section class="detail" aria-live="polite">
+          <h2 class="detail-name" id="dName">Belum ada kontak</h2>
+          <p class="detail-sub" id="dSub">Klik blip di radar atau pilih dari daftar.</p>
+          <dl class="metrics">
+            <div><dt>Jarak</dt><dd id="dDist">…</dd></div>
+            <div><dt>Bearing</dt><dd id="dBear">…</dd></div>
+            <div><dt>Kecepatan</dt><dd id="dSpeed">…</dd></div>
+            <div><dt>Haluan</dt><dd id="dHead">…</dd></div>
+            <div><dt>Ketinggian</dt><dd id="dAlt">…</dd></div>
+          </dl>
+          <p class="detail-source" id="dSource">Sumber: …</p>
+        </section>
+
+        <div class="list-head">
+          <h2>Kontak terdekat</h2>
+          <span class="count" id="count">0</span>
+        </div>
+        <ol class="contact-list" id="list"></ol>
+
+        <p class="fineprint">Demo edukasi. Bukan untuk navigasi. Kapal disimulasikan; pesawat dari snapshot ADS-B publik.</p>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <p>Radar Nusantara · pusat <span id="centerLabel">6.104°S 106.886°E</span></p>
+      <p>Dibangun dengan HTML, CSS, dan canvas. <a href="https://github.com/ERGUS457/ERGUS457.github.io">Sumber</a></p>
+    </footer>
+  </div>
+
+  <noscript>
+    <p class="noscript">Radar ini membutuhkan JavaScript untuk menggambar blip. Aktifkan JavaScript untuk melihat konsol lengkap.</p>
+  </noscript>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
