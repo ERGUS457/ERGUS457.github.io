@@ -38,8 +38,8 @@ node --test
 ## Deploy
 
 Setiap push ke `main` dan setiap jadwal 30 menit menjalankan
-`.github/workflows/pages.yml`: ambil snapshot ADS-B, susun `_site`, lalu deploy
-ke GitHub Pages.
+`.github/workflows/pages.yml`: ambil snapshot ADS-B, susun `_site`, lalu push
+ke branch `gh-pages`. GitHub Pages menyajikan branch itu.
 
 ## Batasan
 
