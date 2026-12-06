@@ -421,6 +421,10 @@ button {
   filter: saturate(0.7) brightness(0.82);
 }
 
+.scope-stage.is-map .scope-readout--tl span:nth-child(2) {
+  display: none;
+}
+
 .map-tip {
   padding: 4px 8px;
   border: 1px solid var(--line-strong);
