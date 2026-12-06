@@ -16,6 +16,7 @@ const LIST_LIMIT = 14;
 const state = {
   range: 40,
   filter: "all",
+  view: "radar",
   paused: false,
   selected: null,
   hovered: null,
@@ -29,6 +30,12 @@ const state = {
   hits: new Map(),
   prev: performance.now(),
   lastLiveFetch: 0,
+  lastMapSync: 0,
+  leaflet: null,
+  markerLayer: null,
+  rangeCircle: null,
+  centerDot: null,
+  markers: new Map(),
 };
 
 const el = {
@@ -54,7 +61,9 @@ const el = {
   dAlt: document.getElementById("dAlt"),
   dSource: document.getElementById("dSource"),
   centerLabel: document.getElementById("centerLabel"),
+  map: document.getElementById("map"),
   filters: [...document.querySelectorAll("[data-filter]")],
+  viewButtons: [...document.querySelectorAll("[data-view]")],
 };
 
 const ctx = el.canvas.getContext("2d");
@@ -585,6 +594,183 @@ function draw() {
   drawCenter(cx, cy);
 }
 
+/* ---------- map view ---------- */
+
+const LEAFLET_VERSION = "1.9.4";
+const LEAFLET_CSS = `https://unpkg.com/leaflet@${LEAFLET_VERSION}/dist/leaflet.css`;
+const LEAFLET_JS = `https://unpkg.com/leaflet@${LEAFLET_VERSION}/dist/leaflet.js`;
+let leafletPromise = null;
+
+function loadLeaflet() {
+  if (window.L) return Promise.resolve(window.L);
+  if (leafletPromise) return leafletPromise;
+
+  leafletPromise = new Promise((resolve, reject) => {
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = LEAFLET_CSS;
+    css.crossOrigin = "";
+    document.head.append(css);
+
+    const script = document.createElement("script");
+    script.src = LEAFLET_JS;
+    script.async = true;
+    script.crossOrigin = "";
+    script.onload = () => {
+      if (window.L) resolve(window.L);
+      else reject(new Error("Leaflet tidak tersedia"));
+    };
+    script.onerror = () => reject(new Error("Leaflet gagal dimuat"));
+    document.head.append(script);
+  });
+
+  return leafletPromise;
+}
+
+function initMap(L) {
+  if (state.leaflet) return;
+
+  state.leaflet = L.map(el.map, {
+    center: [CENTER.lat, CENTER.lon],
+    zoom: 10,
+    zoomControl: false,
+    attributionControl: false,
+    minZoom: 6,
+    maxZoom: 15,
+    zoomAnimation: !state.reduced,
+    fadeAnimation: !state.reduced,
+    markerZoomAnimation: !state.reduced,
+    worldCopyJump: true,
+  });
+
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+    subdomains: "abcd",
+    maxZoom: 19,
+    detectRetina: true,
+  }).addTo(state.leaflet);
+
+  state.rangeCircle = L.circle([CENTER.lat, CENTER.lon], {
+    radius: state.range * 1852,
+    color: T.accent,
+    weight: 1,
+    opacity: 0.55,
+    fill: false,
+    dashArray: "5 7",
+    interactive: false,
+  }).addTo(state.leaflet);
+
+  state.centerDot = L.circleMarker([CENTER.lat, CENTER.lon], {
+    radius: 4,
+    color: T.accent,
+    weight: 2,
+    fillColor: T.accent,
+    fillOpacity: 1,
+    interactive: false,
+  }).addTo(state.leaflet);
+
+  state.markerLayer = L.layerGroup().addTo(state.leaflet);
+}
+
+function fitMap() {
+  if (!state.leaflet || state.view !== "map") return;
+  state.leaflet.fitBounds(state.rangeCircle.getBounds(), {
+    padding: [24, 24],
+    animate: !state.reduced,
+  });
+}
+
+function syncMap(force = false) {
+  if (!state.leaflet || state.view !== "map") return;
+  const L = window.L;
+  const entries = activeContacts().filter(inRange);
+  const seen = new Set();
+
+  for (const contact of entries) {
+    seen.add(contact.id);
+    const color = contact.kind === "air" ? T.air : T.ship;
+    let marker = state.markers.get(contact.id);
+
+    if (!marker) {
+      marker = L.circleMarker([contact.lat, contact.lon], {
+        radius: 5,
+        color,
+        weight: 1.5,
+        fillColor: color,
+        fillOpacity: 0.85,
+      }).addTo(state.markerLayer);
+
+      const label = document.createElement("span");
+      label.textContent = contact.name;
+      marker.bindTooltip(label, {
+        direction: "top",
+        offset: [0, -6],
+        className: "map-tip",
+      });
+      marker.on("click", () => select(contact.id));
+      state.markers.set(contact.id, marker);
+    }
+
+    marker.setLatLng([contact.lat, contact.lon]);
+    const selected = contact.id === state.selected;
+    marker.setStyle({
+      color,
+      fillColor: color,
+      weight: selected ? 2.5 : 1.5,
+      fillOpacity: selected ? 1 : 0.85,
+    });
+    marker.setRadius(selected ? 8 : 5);
+  }
+
+  for (const [id, marker] of state.markers) {
+    if (!seen.has(id)) {
+      marker.remove();
+      state.markers.delete(id);
+    }
+  }
+
+  if (force) state.leaflet.invalidateSize();
+}
+
+async function showMap() {
+  try {
+    const L = await loadLeaflet();
+    if (state.view !== "map") return;
+    if (!state.leaflet) el.map.replaceChildren();
+    initMap(L);
+    syncMap(true);
+    fitMap();
+    window.setTimeout(() => {
+      if (state.leaflet) state.leaflet.invalidateSize();
+    }, 280);
+  } catch {
+    leafletPromise = null;
+    el.map.innerHTML =
+      '<p class="map-fallback">Peta tidak bisa dimuat. Periksa koneksi lalu pilih Peta lagi.</p>';
+  }
+}
+
+function setView(view) {
+  state.view = view;
+  const isMap = view === "map";
+
+  for (const button of el.viewButtons) {
+    const on = button.dataset.view === view;
+    button.classList.toggle("is-on", on);
+    button.setAttribute("aria-pressed", String(on));
+  }
+
+  el.stage.classList.toggle("is-map", isMap);
+  el.canvas.hidden = isMap;
+  el.map.hidden = !isMap;
+  state.hovered = null;
+
+  if (isMap) {
+    showMap();
+  } else if (state.leaflet) {
+    resize();
+  }
+}
+
 /* ---------- DOM panels ---------- */
 
 let lastListSig = "";
@@ -697,6 +883,7 @@ function select(id) {
   lastListSig = "";
   renderList();
   renderDetail();
+  syncMap();
 }
 
 function hitTest(clientX, clientY) {
@@ -746,7 +933,12 @@ for (const button of el.filters) {
     }
     lastListSig = "";
     renderList();
+    syncMap();
   });
+}
+
+for (const button of el.viewButtons) {
+  button.addEventListener("click", () => setView(button.dataset.view));
 }
 
 el.range.addEventListener("input", () => {
@@ -755,6 +947,14 @@ el.range.addEventListener("input", () => {
   el.roRange.textContent = String(state.range);
   lastListSig = "";
   renderList();
+
+  if (state.leaflet) {
+    state.rangeCircle.setRadius(state.range * 1852);
+    if (state.view === "map") {
+      syncMap();
+      fitMap();
+    }
+  }
 });
 
 el.pauseBtn.addEventListener("click", () => {
@@ -775,6 +975,7 @@ el.liveBtn.addEventListener("click", () => {
     lastListSig = "";
     renderList();
     renderDetail();
+    syncMap();
   }
 });
 
@@ -784,6 +985,7 @@ document.addEventListener("keydown", (event) => {
     lastListSig = "";
     renderList();
     renderDetail();
+    syncMap();
   }
 });
 
@@ -822,7 +1024,12 @@ function frame(now) {
     if (!state.reduced) state.sweep = norm360(state.sweep + dt * SWEEP_RPM * 6);
   }
 
-  draw();
+  if (state.view === "radar") draw();
+
+  if (state.view === "map" && now - state.lastMapSync > 900) {
+    state.lastMapSync = now;
+    syncMap();
+  }
 
   if (now - lastListAt > 900) {
     lastListAt = now;
@@ -856,6 +1063,11 @@ function boot() {
   renderStatusLine();
   tickClock();
   setStatus("sim");
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("view") === "map" || window.location.hash === "#peta") {
+    setView("map");
+  }
 
   refreshLive();
   setInterval(() => {

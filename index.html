@@ -42,15 +42,22 @@
             <button class="seg-btn" type="button" data-filter="air" aria-pressed="false">Pesawat</button>
           </div>
 
-          <div class="range">
-            <label for="range">Jangkauan</label>
-            <input id="range" type="range" min="20" max="80" step="20" value="40" list="rangeTicks">
-            <datalist id="rangeTicks">
-              <option value="20"></option>
-              <option value="40"></option>
-              <option value="80"></option>
-            </datalist>
-            <output id="rangeOut" for="range">40 NM</output>
+          <div class="scope-tools">
+            <div class="seg" role="group" aria-label="Tampilan">
+              <button class="seg-btn is-on" type="button" data-view="radar" aria-pressed="true">Radar</button>
+              <button class="seg-btn" type="button" data-view="map" aria-pressed="false">Peta</button>
+            </div>
+
+            <div class="range">
+              <label for="range">Jangkauan</label>
+              <input id="range" type="range" min="20" max="80" step="20" value="40" list="rangeTicks">
+              <datalist id="rangeTicks">
+                <option value="20"></option>
+                <option value="40"></option>
+                <option value="80"></option>
+              </datalist>
+              <output id="rangeOut" for="range">40 NM</output>
+            </div>
           </div>
         </div>
 
@@ -58,6 +65,8 @@
           <canvas id="radar" aria-label="Radar melingkar dengan kapal dan pesawat di sekitar Tanjung Priok. Gunakan daftar kontak di samping untuk detail.">
             Radar membutuhkan JavaScript. Daftar kontak tersedia di bawah.
           </canvas>
+
+          <div id="map" class="map" hidden aria-label="Peta kontak laut dan udara di sekitar Tanjung Priok"></div>
 
           <div class="scope-readout scope-readout--tl" aria-hidden="true">
             <span>range <b id="roRange">40</b> NM</span>
@@ -95,7 +104,7 @@
         </div>
         <ol class="contact-list" id="list"></ol>
 
-        <p class="fineprint">Demo edukasi. Bukan untuk navigasi. Kapal disimulasikan; pesawat dari snapshot ADS-B publik.</p>
+        <p class="fineprint">Demo edukasi. Bukan untuk navigasi. Kapal disimulasikan; pesawat dari snapshot ADS-B publik. Peta © OpenStreetMap, © CARTO.</p>
       </aside>
     </main>
 
