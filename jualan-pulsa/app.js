@@ -16,19 +16,11 @@
       '25.000': 'Rp 27.000',
       '50.000': 'Rp 52.000',
       '100.000': 'Rp 102.000'
-    },
-    'Paket Data': {
-      '1 GB': 'Rp 10.000',
-      '2 GB': 'Rp 15.000',
-      '3 GB': 'Rp 20.000',
-      '5 GB': 'Rp 30.000',
-      '10 GB': 'Rp 50.000'
     }
   };
 
   var NOMINAL_BY_PRODUCT = {
-    'Pulsa Reguler': ['5.000', '10.000', '15.000', '20.000', '25.000', '50.000', '100.000'],
-    'Paket Data': ['1 GB', '2 GB', '3 GB', '5 GB', '10 GB']
+    'Pulsa Reguler': ['5.000', '10.000', '15.000', '20.000', '25.000', '50.000', '100.000']
   };
 
   var product = document.getElementById('product');
@@ -137,7 +129,7 @@
 
   function buildMessage(data) {
     var lines = [
-      'Halo, saya mau order pulsa/paket data:',
+      'Halo, saya mau order pulsa:',
       '',
       'Order untuk: PulsaKu (' + WA_DISPLAY + ')',
       'Produk: ' + data.product,

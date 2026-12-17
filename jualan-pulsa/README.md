@@ -1,6 +1,6 @@
 # PulsaKu
 
-Website jualan pulsa dan paket data statis. Pelanggan memilih produk, mengisi nomor tujuan, membayar lewat QRIS, mengunggah bukti transfer, lalu mengirim order lewat WhatsApp.
+Website jualan pulsa statis. Pelanggan memilih produk, mengisi nomor tujuan, membayar lewat QRIS, mengunggah bukti transfer, lalu mengirim order lewat WhatsApp.
 
 ## Menjalankan lokal
 
