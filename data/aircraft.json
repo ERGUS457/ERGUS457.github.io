@@ -1,0 +1,232 @@
+{
+  "generated": "2026-12-19T09:30:07.951Z",
+  "source": "adsb.lol",
+  "center": [
+    -6.104,
+    106.886
+  ],
+  "radius_nm": 100,
+  "count": 20,
+  "aircraft": [
+    {
+      "hex": "8014d3",
+      "flight": "IGO1602",
+      "reg": "VT-IIU",
+      "type": "A20N",
+      "lat": -5.87201,
+      "lon": 106.35438,
+      "alt": 12300,
+      "gs": 314.9,
+      "track": 328
+    },
+    {
+      "hex": "7500e4",
+      "flight": "AXM385",
+      "reg": "9M-AHE",
+      "type": "A320",
+      "lat": -6.19849,
+      "lon": 106.50375,
+      "alt": 6175,
+      "gs": 249.6,
+      "track": 248.4
+    },
+    {
+      "hex": "8a08d8",
+      "flight": "SJV818",
+      "reg": "PK-SJD",
+      "type": "A320",
+      "lat": -6.02609,
+      "lon": 106.50838,
+      "alt": 8625,
+      "gs": 277.3,
+      "track": 31.3
+    },
+    {
+      "hex": "888135",
+      "flight": "VJC928",
+      "reg": "VN-A640",
+      "type": "A321",
+      "lat": -6.11408,
+      "lon": 106.56056,
+      "alt": 2425,
+      "gs": 228.3,
+      "track": 294.3
+    },
+    {
+      "hex": "8a09c4",
+      "flight": "SJV959",
+      "reg": "PK-STS",
+      "type": "A320",
+      "lat": -6.09929,
+      "lon": 106.68111,
+      "alt": 400,
+      "gs": 135.6,
+      "track": 248.4
+    },
+    {
+      "hex": "8a09d5",
+      "flight": "GIA411",
+      "reg": "PK-GUA",
+      "type": "B738",
+      "lat": -6.11263,
+      "lon": 106.71854,
+      "alt": 1050,
+      "gs": 149.1,
+      "track": 248.8
+    },
+    {
+      "hex": "8a0993",
+      "flight": "PAS109",
+      "reg": "PK-PWE",
+      "type": "A320",
+      "lat": -6.0607,
+      "lon": 106.7778,
+      "alt": 2150,
+      "gs": 137.6,
+      "track": 247.4
+    },
+    {
+      "hex": "8a09f0",
+      "flight": "GIA245",
+      "reg": "PK-GUE",
+      "type": "B738",
+      "lat": -6.07158,
+      "lon": 106.82144,
+      "alt": 3025,
+      "gs": 159.3,
+      "track": 248.3
+    },
+    {
+      "hex": "8a0394",
+      "flight": "AWQ727",
+      "reg": "PK-AZA",
+      "type": "A320",
+      "lat": -5.69385,
+      "lon": 106.83598,
+      "alt": 7825,
+      "gs": 276,
+      "track": 168.1
+    },
+    {
+      "hex": "8a0893",
+      "flight": "@@@@@@@@",
+      "reg": "PK-OTK",
+      "type": "B733",
+      "lat": -6.05937,
+      "lon": 106.85563,
+      "alt": 18000,
+      "gs": 313,
+      "track": 48.1
+    },
+    {
+      "hex": "8a09e6",
+      "flight": null,
+      "reg": "PK-MHP",
+      "type": "CRJ2",
+      "lat": -4.88356,
+      "lon": 107.11253,
+      "alt": 30075,
+      "gs": null,
+      "track": null
+    },
+    {
+      "hex": "899139",
+      "flight": "EVA238",
+      "reg": "B-17887",
+      "type": "B789",
+      "lat": -5.77771,
+      "lon": 107.29011,
+      "alt": 24450,
+      "gs": 429.5,
+      "track": 28.1
+    },
+    {
+      "hex": "8a09c5",
+      "flight": "SJV363",
+      "reg": "PK-STT",
+      "type": "A320",
+      "lat": -5.6499,
+      "lon": 107.3733,
+      "alt": 35000,
+      "gs": 432.3,
+      "track": 120.9
+    },
+    {
+      "hex": "8a02d3",
+      "flight": "GIA234",
+      "reg": "PK-GMU",
+      "type": "B738",
+      "lat": -5.91828,
+      "lon": 107.59314,
+      "alt": 27000,
+      "gs": 391.1,
+      "track": 105.4
+    },
+    {
+      "hex": "8a07ea",
+      "flight": "CTV1105",
+      "reg": "PK-GJV",
+      "type": "AT76",
+      "lat": -5.98341,
+      "lon": 107.62018,
+      "alt": 11275,
+      "gs": 221.4,
+      "track": 297.1
+    },
+    {
+      "hex": "8a092c",
+      "flight": "SJV627",
+      "reg": "PK-SGB",
+      "type": "A320",
+      "lat": -5.89732,
+      "lon": 107.66718,
+      "alt": 16775,
+      "gs": 376.4,
+      "track": 263.6
+    },
+    {
+      "hex": "8a0301",
+      "flight": "CTV779",
+      "reg": "PK-GLI",
+      "type": "A320",
+      "lat": -6.05942,
+      "lon": 107.87913,
+      "alt": 21350,
+      "gs": 354.7,
+      "track": 299.7
+    },
+    {
+      "hex": "8a051f",
+      "flight": "BTK6200",
+      "reg": "PK-LAW",
+      "type": "A320",
+      "lat": -5.24146,
+      "lon": 107.94408,
+      "alt": 29600,
+      "gs": 466.1,
+      "track": 58.9
+    },
+    {
+      "hex": "8a1812",
+      "flight": "LNI3856",
+      "reg": "PK-LFO",
+      "type": "B739",
+      "lat": -5.86015,
+      "lon": 108.1638,
+      "alt": 38000,
+      "gs": 488.9,
+      "track": 288
+    },
+    {
+      "hex": "8a0375",
+      "flight": "CTV482",
+      "reg": "PK-GLL",
+      "type": "A320",
+      "lat": -5.18936,
+      "lon": 108.17664,
+      "alt": 33650,
+      "gs": 421.2,
+      "track": 61.2
+    }
+  ]
+}
