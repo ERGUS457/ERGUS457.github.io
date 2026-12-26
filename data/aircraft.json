@@ -1,0 +1,56 @@
+{
+  "generated": "2026-12-26T19:31:49.718Z",
+  "source": "adsb.lol",
+  "center": [
+    -6.104,
+    106.886
+  ],
+  "radius_nm": 100,
+  "count": 4,
+  "aircraft": [
+    {
+      "hex": "8a0240",
+      "flight": "GIA622",
+      "reg": "PK-GFG",
+      "type": "B738",
+      "lat": -6.10881,
+      "lon": 106.77138,
+      "alt": 8175,
+      "gs": 302.3,
+      "track": 108.3
+    },
+    {
+      "hex": "8a09a0",
+      "flight": "BTK6264",
+      "reg": "PK-BKQ",
+      "type": "A320",
+      "lat": -6.36695,
+      "lon": 107.59413,
+      "alt": 22300,
+      "gs": 432.3,
+      "track": 92
+    },
+    {
+      "hex": "8a03b1",
+      "flight": "CTV602",
+      "reg": "PK-GLW",
+      "type": "A320",
+      "lat": -6.59138,
+      "lon": 107.65735,
+      "alt": 25175,
+      "gs": 416,
+      "track": 96.9
+    },
+    {
+      "hex": "8a091b",
+      "flight": "BTK6540",
+      "reg": "PK-BKG",
+      "type": "A320",
+      "lat": -6.40063,
+      "lon": 107.80944,
+      "alt": 26275,
+      "gs": 453,
+      "track": 102.6
+    }
+  ]
+}
