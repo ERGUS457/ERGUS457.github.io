@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Isi Pulsa — Order via WhatsApp</title>
+  <meta name="description" content="Isi pulsa semua operator harga bersahabat. Order cepat lewat WhatsApp, proses responsif.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true">
+    <span class="blob blob-a"></span>
+    <span class="blob blob-b"></span>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#beranda" aria-label="Beranda PulsaKu">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M13 2L4.5 13H11l-1 9 9.5-12H13l0-8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">PulsaKu</span>
+      </a>
+      <nav class="header-nav" aria-label="Navigasi utama">
+        <a href="#harga">Daftar harga</a>
+        <a href="#cara">Cara order</a>
+        <a class="nav-cta" href="#order">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.15 10.81 19.79 19.79 0 01.1 2.14 2 2 0 012.09 0h3a2 2 0 012 1.72c.13 1 .37 1.98.72 2.92a2 2 0 01-.45 2.11L6.09 8a16 16 0 006.91 6.91l1.27-1.27a2 2 0 012.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0122 16.92z" stroke="currentColor" stroke-width="1.7"/></svg>
+          <span>Order sekarang</span>
+        </a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Buka menu">
+        <span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-nav" id="mobileNav" aria-label="Navigasi mobile">
+      <a href="#harga">Daftar harga</a>
+      <a href="#cara">Cara order</a>
+      <a href="#order" class="mobile-nav-cta">Order via WhatsApp</a>
+    </div>
+  </header>
+
+  <main id="beranda">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          Isi pulsa, tanpa ribet
+        </p>
+        <h1>Isi pulsa <span class="text-accent">langsung masuk.</span></h1>
+        <p class="hero-lead">Pilih nominal, kirim detailnya lewat WhatsApp, dan pulsa kamu diproses dengan cepat. Semua operator, harga jelas.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#order">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Pesan via WhatsApp
+          </a>
+          <a class="btn btn-ghost" href="#harga">Lihat harga</a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </span>
+            <span>Proses cepat</span>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 12l2 2 4-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span>Harga transparan</span>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M17 8h2a2 2 0 012 2v4a2 2 0 01-2 2h-2M3 8h14v10a2 2 0 01-2 2H5a2 2 0 01-2-2V8z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M7 8V6a2 2 0 012-2h4a2 2 0 012 2v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </span>
+            <span>Semua operator</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-panel" aria-label="Contoh order cepat">
+        <div class="panel-card">
+          <div class="panel-top">
+            <div class="panel-top-left">
+              <span class="panel-label">Order cepat</span>
+              <p class="panel-title">Isi pulsa dalam 3 langkah</p>
+            </div>
+            <span class="panel-badge">Aktif</span>
+          </div>
+          <ol class="step-list">
+            <li class="step-item">
+              <span class="step-num">1</span>
+              <div>
+                <p class="step-name">Pilih nominal</p>
+                <p class="step-desc">Pilih nominal pulsa sesuai kebutuhan.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">2</span>
+              <div>
+                <p class="step-name">Isi nomor tujuan</p>
+                <p class="step-desc">Pastikan nomor yang menerima sudah benar.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">3</span>
+              <div>
+                <p class="step-name">Bayar & kirim bukti</p>
+                <p class="step-desc">Scan QRIS, unggah bukti, lalu kirim order via WhatsApp.</p>
+              </div>
+            </li>
+          </ol>
+          <div class="panel-footer">
+            <div class="panel-contact">
+              <span class="panel-contact-label">WhatsApp</span>
+              <span class="panel-contact-value">0831-4006-3145</span>
+            </div>
+            <a class="panel-link" href="#order">Buat pesanan <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="operators" aria-label="Operator yang didukung">
+      <div class="wrap">
+        <p class="section-kicker">Mendukung semua operator</p>
+        <div class="operator-list" role="list">
+          <span class="operator-pill" role="listitem">Telkomsel</span>
+          <span class="operator-pill" role="listitem">Indosat</span>
+          <span class="operator-pill" role="listitem">XL</span>
+          <span class="operator-pill" role="listitem">Axis</span>
+          <span class="operator-pill" role="listitem">Tri</span>
+          <span class="operator-pill" role="listitem">Smartfren</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="harga">
+      <div class="wrap">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="section-kicker">Daftar harga</p>
+            <h2 class="section-title">Pilih nominal yang pas.</h2>
+          </div>
+          <p class="section-note">Harga bisa berbeda tipis tiap operator. Konfirmasi lewat WhatsApp saat order.</p>
+        </div>
+
+        <div class="price-layout">
+          <div class="price-card">
+            <div class="price-card-head">
+              <div class="price-card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.15 10.81 19.79 19.79 0 01.1 2.14 2 2 0 012.09 0h3a2 2 0 012 1.72c.13 1 .37 1.98.72 2.92a2 2 0 01-.45 2.11L6.09 8a16 16 0 006.91 6.91l1.27-1.27a2 2 0 012.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0122 16.92z" stroke="currentColor" stroke-width="1.7"/></svg>
+              </div>
+              <div>
+                <h3 class="price-card-title">Pulsa reguler</h3>
+                <p class="price-card-sub">Semua operator</p>
+              </div>
+            </div>
+            <div class="price-table" role="table" aria-label="Harga pulsa reguler">
+              <div class="price-row" role="row">
+                <span class="price-nominal" role="cell">5.000</span>
+                <span class="price-value" role="cell">Rp 7.000</span>
+                <button class="price-pick" data-product="Pulsa Reguler" data-nominal="5.000" data-price="Rp 7.000" type="button">Pilih</button>
+              </div>
+              <div class="price-row" role="row">
+                <span class="price-nominal" role="cell">10.000</span>
+                <span class="price-value" role="cell">Rp 12.000</span>
+                <button class="price-pick" data-product="Pulsa Reguler" data-nominal="10.000" data-price="Rp 12.000" type="button">Pilih</button>
+              </div>
+              <div class="price-row" role="row">
+                <span class="price-nominal" role="cell">15.000</span>
+                <span class="price-value" role="cell">Rp 17.000</span>
+                <button class="price-pick" data-product="Pulsa Reguler" data-nominal="15.000" data-price="Rp 17.000" type="button">Pilih</button>
+              </div>
+              <div class="price-row" role="row">
+                <span class="price-nominal" role="cell">20.000</span>
+                <span class="price-value" role="cell">Rp 22.000</span>
+                <button class="price-pick" data-product="Pulsa Reguler" data-nominal="20.000" data-price="Rp 22.000" type="button">Pilih</button>
+              </div>
+              <div class="price-row" role="row">
+                <span class="price-nominal" role="cell">25.000</span>
+                <span class="price-value" role="cell">Rp 27.000</span>
+                <button class="price-pick" data-product="Pulsa Reguler" data-nominal="25.000" data-price="Rp 27.000" type="button">Pilih</button>
+              </div>
+              <div class="price-row" role="row">
+                <span class="price-nominal" role="cell">50.000</span>
+                <span class="price-value" role="cell">Rp 52.000</span>
+                <button class="price-pick" data-product="Pulsa Reguler" data-nominal="50.000" data-price="Rp 52.000" type="button">Pilih</button>
+              </div>
+              <div class="price-row" role="row">
+                <span class="price-nominal" role="cell">100.000</span>
+                <span class="price-value" role="cell">Rp 102.000</span>
+                <button class="price-pick" data-product="Pulsa Reguler" data-nominal="100.000" data-price="Rp 102.000" type="button">Pilih</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <section class="section" id="cara">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">Cara order</p>
+          <h2 class="section-title">Tiga langkah, selesai.</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M9 14l2 2 4-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <p class="step-card-num">Langkah 1</p>
+            <h3 class="step-card-title">Pilih produk</h3>
+            <p class="step-card-text">Tentukan operator, lalu pilih nominal pulsa yang kamu butuhkan.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 20h9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            </div>
+            <p class="step-card-num">Langkah 2</p>
+            <h3 class="step-card-title">Isi data tujuan</h3>
+            <p class="step-card-text">Masukkan nomor HP yang akan diisi. Cek sekali lagi supaya tidak salah kirim.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <p class="step-card-num">Langkah 3</p>
+            <h3 class="step-card-title">Kirim pesanan</h3>
+            <p class="step-card-text">Klik tombol WhatsApp. Pesan order sudah otomatis tersusun, tinggal kirim.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-order" id="order">
+      <div class="wrap order-layout">
+        <div class="order-copy">
+          <p class="section-kicker">Form order</p>
+          <h2 class="section-title">Kirim pesanan lewat WhatsApp.</h2>
+          <p class="order-lead">Isi detail, scan QRIS, lalu unggah bukti transfer. Tombol kirim akan membuka WhatsApp dengan pesan order dan mengirim screenshot bukti pembayaran.</p>
+          <div class="order-points">
+            <div class="order-point">
+              <span class="order-point-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span>Cek nomor tujuan sebelum kirim</span>
+            </div>
+            <div class="order-point">
+              <span class="order-point-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span>Bayar scan QRIS, lalu unggah bukti transfer</span>
+            </div>
+            <div class="order-point">
+              <span class="order-point-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span>Pesan + screenshot terkirim ke WhatsApp kami</span>
+            </div>
+          </div>
+
+          <div class="qris-card">
+            <div class="qris-card-head">
+              <span class="qris-card-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.7"/><rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.7"/><rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.7"/><path d="M14 14h3v3h-3zM19 19h2v2h-2zM14 19h2v2h-2zM19 14h2v2h-2z" fill="currentColor"/></svg>
+              </span>
+              <div>
+                <p class="qris-card-title">Pembayaran QRIS</p>
+                <p class="qris-card-sub">Scan pakai aplikasi apa pun, lalu simpan bukti transaksi.</p>
+              </div>
+            </div>
+            <div class="qris-image-wrap">
+              <img src="assets/qris-jualan.jpg" alt="Kode QRIS untuk pembayaran" class="qris-image" width="1762" height="2480">
+            </div>
+            <p class="qris-card-note">Setelah bayar, unggah screenshot bukti transaksi di form sebelah kanan.</p>
+          </div>
+
+          <div class="order-contact-card">
+            <p class="order-contact-label">Kontak WhatsApp</p>
+            <p class="order-contact-number">0831-4006-3145</p>
+            <p class="order-contact-hint">Klik tombol kirim untuk membuka chat langsung.</p>
+          </div>
+        </div>
+
+        <div class="order-form-wrap">
+          <form class="order-form" id="orderForm" novalidate>
+            <div class="field">
+              <label class="field-label" for="product">Produk</label>
+              <div class="select-wrap">
+                <select class="field-input" id="product" name="product">
+                  <option value="Pulsa Reguler">Pulsa Reguler</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="operator">Operator</label>
+              <div class="select-wrap">
+                <select class="field-input" id="operator" name="operator">
+                  <option value="Telkomsel">Telkomsel</option>
+                  <option value="Indosat">Indosat</option>
+                  <option value="XL">XL</option>
+                  <option value="Axis">Axis</option>
+                  <option value="Tri">Tri</option>
+                  <option value="Smartfren">Smartfren</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="nominal">Nominal</label>
+              <div class="select-wrap">
+                <select class="field-input" id="nominal" name="nominal">
+                  <option value="5.000">5.000</option>
+                  <option value="10.000">10.000</option>
+                  <option value="15.000">15.000</option>
+                  <option value="20.000">20.000</option>
+                  <option value="25.000">25.000</option>
+                  <option value="50.000" selected>50.000</option>
+                  <option value="100.000">100.000</option>
+                </select>
+              </div>
+              <p class="field-hint" id="nominalHint">Harga perkiraan: <span id="priceHint">Rp 52.000</span></p>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="target">Nomor HP tujuan <span class="req">*</span></label>
+              <input class="field-input" id="target" name="target" type="tel" inputmode="numeric" autocomplete="tel" placeholder="Contoh: 081234567890" required>
+              <p class="field-error" id="targetError" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="proof">Bukti transfer QRIS <span class="req">*</span></label>
+              <label class="upload-box" for="proof" id="uploadBox">
+                <input class="upload-input" id="proof" name="proof" type="file" accept="image/*" required>
+                <span class="upload-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L8 8m4-4l4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                </span>
+                <span class="upload-text"><strong>Pilih screenshot bukti</strong><span id="proofName">Belum ada file dipilih</span></span>
+              </label>
+              <div class="proof-preview" id="proofPreview" hidden>
+                <img src="" alt="Pratinjau bukti transfer" id="proofPreviewImg">
+                <button type="button" class="proof-remove" id="proofRemove" aria-label="Hapus bukti">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </button>
+              </div>
+              <p class="field-error" id="proofError" aria-live="polite"></p>
+              <p class="field-hint">Format gambar (JPG/PNG), maksimal 10 MB. File tidak disimpan di server.</p>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="note">Catatan <span class="muted">(opsional)</span></label>
+              <textarea class="field-input field-textarea" id="note" name="note" rows="2" placeholder="Misal: minta konfirmasi dulu"></textarea>
+            </div>
+
+            <p class="form-feedback" id="formFeedback" aria-live="polite"></p>
+
+            <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Kirim order + bukti via WhatsApp
+            </button>
+            <p class="form-safe-note">Pesan dan bukti dikirim lewat fitur berbagi HP kamu. Tidak ada data yang diunggah ke server.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <div class="footer-brand-row">
+          <span class="brand-mark brand-mark-sm" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M13 2L4.5 13H11l-1 9 9.5-12H13l0-8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="footer-name">PulsaKu</span>
+        </div>
+        <p class="footer-tag">Isi pulsa, order mudah via WhatsApp.</p>
+      </div>
+      <div class="footer-contact">
+        <p class="footer-label">WhatsApp</p>
+        <a class="footer-wa" href="https://wa.me/6283140063145" target="_blank" rel="noopener noreferrer">0831-4006-3145</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© <span id="year"></span> PulsaKu. Harga dapat berubah sewaktu-waktu.</p>
+    </div>
+  </footer>
+
+  <a class="wa-float" id="waFloat" href="https://wa.me/6283140063145" target="_blank" rel="noopener noreferrer" aria-label="Chat via WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+
+  <script src="app.js"></script>
+</body>
+</html>

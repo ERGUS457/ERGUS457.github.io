@@ -1,0 +1,210 @@
+{
+  "generated": "2027-01-02T10:59:36.135Z",
+  "source": "adsb.lol",
+  "center": [
+    -6.104,
+    106.886
+  ],
+  "radius_nm": 100,
+  "count": 18,
+  "aircraft": [
+    {
+      "hex": "8a0909",
+      "flight": "SJV948",
+      "reg": "PK-SGD",
+      "type": "A320",
+      "lat": -5.69133,
+      "lon": 106.20595,
+      "alt": 15350,
+      "gs": 394.6,
+      "track": 323.5
+    },
+    {
+      "hex": "75041c",
+      "flight": "MXD349",
+      "reg": "9M-LCM",
+      "type": "B738",
+      "lat": -5.87425,
+      "lon": 106.36935,
+      "alt": 13525,
+      "gs": 346.8,
+      "track": 329.9
+    },
+    {
+      "hex": "8a0521",
+      "flight": "BTK6806",
+      "reg": "PK-LAZ",
+      "type": "A320",
+      "lat": -6.01625,
+      "lon": 106.38201,
+      "alt": 9925,
+      "gs": 300.6,
+      "track": 301.3
+    },
+    {
+      "hex": "8a017c",
+      "flight": "AWQ221",
+      "reg": "PK-AXD",
+      "type": "A320",
+      "lat": -6.08478,
+      "lon": 106.71723,
+      "alt": 1025,
+      "gs": 148.6,
+      "track": 248.3
+    },
+    {
+      "hex": "7505bc",
+      "flight": "MAS148",
+      "reg": "9M-MNP",
+      "type": "A339",
+      "lat": -4.95237,
+      "lon": 106.78583,
+      "alt": 40000,
+      "gs": 483.3,
+      "track": 325
+    },
+    {
+      "hex": "8a05ae",
+      "flight": "GIA717",
+      "reg": "PK-GHD",
+      "type": "A333",
+      "lat": -6.04811,
+      "lon": 106.87993,
+      "alt": 3975,
+      "gs": 199.5,
+      "track": 248.8
+    },
+    {
+      "hex": "8a0285",
+      "flight": "LNI012",
+      "reg": "PK-LHS",
+      "type": "B739",
+      "lat": -6.35825,
+      "lon": 107.02485,
+      "alt": 16900,
+      "gs": 362.9,
+      "track": 102.7
+    },
+    {
+      "hex": "8a095d",
+      "flight": "LNI3857",
+      "reg": "PK-LSV",
+      "type": "B739",
+      "lat": -5.87038,
+      "lon": 107.1113,
+      "alt": 37025,
+      "gs": 439.6,
+      "track": 117.2
+    },
+    {
+      "hex": "8a01dd",
+      "flight": "GIA315",
+      "reg": "PK-GMC",
+      "type": "B738",
+      "lat": -5.9619,
+      "lon": 107.30115,
+      "alt": 10775,
+      "gs": 258,
+      "track": 270.9
+    },
+    {
+      "hex": "8a08db",
+      "flight": "SJV145",
+      "reg": "PK-SJA",
+      "type": "A320",
+      "lat": -6.77412,
+      "lon": 107.38163,
+      "alt": 12975,
+      "gs": 271.3,
+      "track": 129.6
+    },
+    {
+      "hex": "8a0638",
+      "flight": "BTK7512",
+      "reg": "PK-LUT",
+      "type": "A320",
+      "lat": -6.17693,
+      "lon": 107.51724,
+      "alt": 8275,
+      "gs": 284.3,
+      "track": 267.4
+    },
+    {
+      "hex": "8a064d",
+      "flight": "CTV9821",
+      "reg": "PK-GTC",
+      "type": "A20N",
+      "lat": -6.8895,
+      "lon": 107.53683,
+      "alt": 12000,
+      "gs": 337.8,
+      "track": 65.3
+    },
+    {
+      "hex": "8a09d5",
+      "flight": "GIA246",
+      "reg": "PK-GUA",
+      "type": "B738",
+      "lat": -5.8538,
+      "lon": 107.63528,
+      "alt": 25000,
+      "gs": 383.1,
+      "track": 100.2
+    },
+    {
+      "hex": "8a096f",
+      "flight": "SJV171",
+      "reg": "PK-SJM",
+      "type": "A320",
+      "lat": -6.93526,
+      "lon": 107.67765,
+      "alt": 3675,
+      "gs": 148,
+      "track": 288.9
+    },
+    {
+      "hex": "7c6bbb",
+      "flight": "JST17",
+      "reg": "VH-VKD",
+      "type": "B788",
+      "lat": -6.14465,
+      "lon": 107.83016,
+      "alt": 40000,
+      "gs": 488.8,
+      "track": 325.3
+    },
+    {
+      "hex": "8a023f",
+      "flight": "GIA419",
+      "reg": "PK-GMP",
+      "type": "B738",
+      "lat": -5.92023,
+      "lon": 107.83091,
+      "alt": 18050,
+      "gs": 390.6,
+      "track": 266.8
+    },
+    {
+      "hex": "8a08a0",
+      "flight": "SJV314",
+      "reg": "PK-SAV",
+      "type": "A320",
+      "lat": -7.29758,
+      "lon": 107.95092,
+      "alt": 27025,
+      "gs": 421.8,
+      "track": 156.2
+    },
+    {
+      "hex": "8a0604",
+      "flight": "BTK7368",
+      "reg": "PK-LUJ",
+      "type": "A320",
+      "lat": -6.2738,
+      "lon": 108.30166,
+      "alt": 29000,
+      "gs": 423.8,
+      "track": 105.2
+    }
+  ]
+}
